@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Pong Game</title>
+</head>
+<style>
+    * {
+        padding: 0px;
+        margin: 0;
+    }
+
+    #spfl {
+        margin: 10px auto;
+        background-color: aqua;
+        position: relative;
+    }
+
+    #ball {
+        border-radius: 50%;
+        background-color: brown;
+        display: inline-block;
+        position: absolute;
+    }
+
+    #schl1 {
+        position: absolute;
+        background-color: black;
+        width: 10px;
+        height: 100px;
+    }
+</style>
+
+<body>
+    <div id="spfl">
+        <div id="ball"></div>
+        <div id="schl1"></div>
+    </div>
+
+
+    <script>
+        function getRandomNumber(maxNumber) {
+    return Math.floor(Math.random() * maxNumber) + 1;
+}
+
+function moveBall() {
+    if (x === spflX - ballD || x === 0) {
+        bewx *= -1;
+    }
+    x += bewx;
+    zBall.style.left = x + "px";
+
+    if (y === spflY - ballD || y === 0) {
+        bewy *= -1;
+    }
+    y += bewy;
+    zBall.style.top = y + "px";
+}
+
+const spflX = 400;
+const spflY = 300;
+const ballD = 20;
+const zBall = document.getElementById("ball");
+const zspfl = document.getElementById("spfl");
+const zschl1 = document.getElementById("schl1");
+let x = getRandomNumber(spflX / 2);
+let y = getRandomNumber(spflY - ballD * 2);
+let bewx = 1;
+let bewy = 1;
+let schlY = 100;
+
+zspfl.style.width = spflX + "px";
+zspfl.style.height = spflY + "px";
+zBall.style.width = ballD + "px";
+zBall.style.height = ballD + "px";
+zschl1.style.top = schlY + "px";
+
+document.addEventListener("keydown", function (e) {
+    if (e.keyCode === 87) {
+        schlY -= 10;
+        zschl1.style.top = schlY + "px";
+    }
+    if (e.keyCode === 83) {
+        schlY += 10;
+        zschl1.style.top = schlY + "px";
+    }
+});
+
+setInterval(moveBall, 10);
+
+    </script>
+  
+</body>
+
+</html>

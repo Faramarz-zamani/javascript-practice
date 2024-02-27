@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>joggen</title>
+</head>
+<style>
+    .hcform {
+
+        margin: 1rem;
+
+        padding: 1rem;
+
+        display: grid;
+
+        grid-template-columns: auto 1fr;
+
+        gap: 1rem;
+
+    }
+
+    table th {
+        background-color: yellow;
+        width: 100px;
+        height: 30px;
+    }
+
+    table td {
+        height: 25px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 38px;
+    }
+
+    #export {
+        background-color: lightcoral;
+    }
+
+    #import {
+        background-color: lightskyblue;
+    }
+</style>
+
+</head>
+
+<body>
+
+    <h1>joggen</h1>
+
+    <form class="hcform">
+
+        <label for="da">Datum</label>
+
+        <input type="date" id="da" name="da" />
+
+        <label for="st">Strecke (KM)</label>
+
+        <input type="number" id="st" name="st" min="1" />
+
+        <label for="ze">Zeit (min)</label>
+
+        <input type="number" id="ze" name="ze" min="1" />
+
+        <label for="ort">Ort</label>
+
+        <input type="text" id="ort" name="ort" />
+
+        <label for="bem">Bem</label>
+
+        <input type="text" id="bem" name="bem" />
+
+        <div></div>
+
+        <button type="button" name="ok" id="ok">ok</button>
+        <br>
+        <button type="button" name="ok" id="export">Export</button>
+        <br>
+        <button type="button" name="ok" id="import">Import</button>
+
+    </form>
+
+    <div id="table"></div>
+
+    <script>
+
+
+        function makeTab(daten = [], kopf = [], anzDel = [], anzEdit = []) {//Es wird die Funktion makeTab definiert, die als Eingabe einen Parameter namens kopf akzeptiert.
+
+
+            //Tabelle anzeigen
+
+            let tab = "<table border='1'>";//diese Codezeile erstellt eine HTML-Zeichenfolge, die eine Tabelle mit einem Rand von eins enthält
+
+
+
+            //Kopf bauen
+
+            if (kopf.length != 0) {
+
+                tab += "<tr>";
+
+                for (let i = 0; i < kopf.length; i++) {
+
+                    tab += "<th>" + kopf[i] + "</th>";
+
+                }
+
+                tab += "</tr>";
+            }
+
+            for (let z = 0; z < daten.length; z++) {
+
+
+
+                tab += "<tr>";//Diese Codezeile hinzufügt der Tabelle eine neue Zeile 
+
+                for (let sp = 0; sp < daten[0].length; sp++) {//diese Codezeile hinzufügt den Wert für das angegebene Feld (z. B. Vorname,  oder Adresse) zur aktuellen Zeile. 
+
+                    tab += "<td>" + daten[z][sp] + "</td>";
+
+                }
+
+                //löschen button
+                if (anzDel) {
+
+                    tab += "<td onclick='del(" + z + ")' class='del'>&#128465;</td>";
+
+                }
+
+                if (anzEdit) {
+
+                    tab += "<td onclick='edit(" + z + ")' class='edit'>&#9998; </td>";
+
+                }
+                tab += "</tr>";
+            }
+            tab += "</table>";
+            return tab;
+        }
+
+
+        function del(z) {
+
+            if (confirm("Bist du sicher?")) {
+
+                joggen.splice(z, 1);
+
+                localStorage.setItem("joggen", JSON.stringify(joggen));
+
+                document.getElementById("table").innerHTML = makeTab(joggen, true,
+
+                    true, kopf);
+
+            }
+
+        }
+
+
+        function edit(z) {
+
+            document.getElementById("da").value = joggen[z][0];
+
+            document.getElementById("st").value = joggen[z][1]
+            document.getElementById("ze").value = joggen[z][2]
+            document.getElementById("ort").value = joggen[z][3];
+            document.getElementById("bem").value = joggen[z][4];
+
+            document.getElementById("ok").innerText = "edit";
+
+            editieren = z;
+
+        }
+
+        //Hauptprogramm
+
+        let joggen = [];
+
+        let lsjoggen = localStorage.getItem("joggen");//Diese Codezeile ruft shopingndeninformationen aus einer in localStorage gespeicherten Zeichenfolge mit dem Namen shopingnden ab. Diese Informationen werden dann der Variablen lsshopingnden zugewiesen
+
+        let editieren = -1;
+
+        if (lsjoggen != null) {
+
+            joggen = JSON.parse(lsjoggen);//diese Codezeile ruft shopingndeninformationen aus einer in localStorage gespeicherten Zeichenfolge mit dem Namen lsshopingnden ab. Diese Informationen werden dann der shopingndenvariablen zugewiesen.
+
+        }
+
+        document.getElementById("ok").addEventListener("click", function () {//Diese Codezeile hinzufügt der button „OK“ einen Ereignis-Listener . Wenn der Benutzer auf diese Button klickt, wird die angegebene Funktion  aufgerufen. Diese Funktion kann Vorgänge wie das Sammeln von Informationen aus Formulareingabefeldern und deren Speicherung ausführen.
+
+            let joggen = [];
+
+            let da = document.getElementById("da").value;//diese Codezeile weist der Variablen (da) - den im Feld „datem“ des Formulars eingegebenen Wert zu
+
+            let st = document.getElementById("st").value;
+
+            let ze = document.getElementById("ze").value;
+
+            let ort = document.getElementById("ort").value;
+
+            let bem = document.getElementById("bem").value;
+
+
+
+            jo.push(da);//Diese Codezeile hinzufügt (den im Feld „datem“ eingegebenen) Wert zum shoping-Array 
+
+            jo.push(st)
+            jo.push(ze)
+            jo.push(ort)
+            jo.push(bem)
+            jo.push(joggen);
+
+            if (editieren == -1) {
+
+                jo.push(joggen);
+
+            } else {
+
+                jo[editieren] = joggen;
+
+                document.getElementById("ok").innerText = "ok";
+
+                editieren = -1;
+
+            }
+
+
+
+            localStorage.setItem("joggen", JSON.stringify(joggen));//Diese Funktion konvertiert einen JSON-String in ein JavaScript-Objekt.
+
+            document.getElementById("table").innerHTML = makeTab(joggen, true,
+
+                true, kopf);
+            //Diese Codezeile erstellt die HTML-Tabelle mithilfe der Funktion makeTab neu. Die makeTab-Funktion erstellt eine HTML-Tabelle mit den Eingabedaten, wobei joggen (ein Array von Daten) und kopf (ein Array von Spaltenüberschriften) enthalten sind.
+
+
+        });
+
+
+
+        let kopf = ["Datum", "Strecke (km)", "Zeit", "Ort", "Bem", "Delete", "Edit"]
+        document.getElementById("table").innerHTML = makeTab(joggen, true,
+
+            true, kopf
+        );//diese Codezeile aktualisiert den Inhalt der Tabelle mithilfe der Funktion makeTab()
+
+    </script>
+</body>
+
+</html>

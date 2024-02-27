@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+
+    <style>
+        .hcform {
+
+            margin: 1rem;
+
+            padding: 1rem;
+
+            display: grid;
+
+            grid-template-columns: auto 1fr;
+
+            gap: 1rem;
+
+        }
+
+        table th {
+            background-color: yellow;
+            width: 100px;
+            height: 30px;
+        }
+
+        table td {
+            height: 25px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 38px;
+        }
+
+        #export {
+            background-color: lightcoral;
+        }
+
+        #import {
+            background-color: lightskyblue;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Joggen</h1>
+
+    <form class="hcform" id="form1">
+
+        <label for="datum">Datum:</label>
+
+        <input type="date" id="datum" name="datum" />
+
+        <label for="strecke">Strecke(km):</label>
+
+        <input type="number" id="strecke" name="strecke" />
+
+        <label for="zeit">Zeit(min):</label>
+
+        <input type="number" id="zeit" name="zeit" min="1" />
+
+        <label for="ort">Ort:</label>
+
+        <input type="text" id="ort" name="ort" />
+
+        <label for="bem">Bem:</label>
+
+        <input type="text" id="bem" name="bem" />
+
+        <div></div>
+
+        <button name="ok" id="ok">ok</button>
+        <br>
+        <button type="button" name="export" id="export">Export</button>
+        <br>
+
+        <button type="button" name="import" id="import">Import</button>
+
+    </form>
+
+    <div id="tab"></div>
+
+
+
+
+
+
+
+    <script>
+
+        "use strict";
+
+        /*
+  
+        erzeut Tabelle aus Array
+  
+  
+        daten Array beinhaltet die Daten
+  
+        anDel bool  steuert Anzeige Löschbutton
+  
+  
+  */
+
+        function makeTab(daten, anzDel, anzEdit, kopf = []) {
+
+            console.log(kopf);
+
+            //Tabelle anzeigen
+
+            let tab = "<table border='1'>";
+
+            //Kopf bauen
+
+            if (kopf.length != 0) {
+
+                tab += "<tr>";
+
+                for (let k = 0; k < kopf.length; k++) {
+
+                    tab += "<th>" + kopf[k] + "</th>";
+
+                }
+
+                tab += "</tr>";
+
+            }
+
+
+            tab += "</tr>";
+
+            for (let z = 0; z < daten.length; z++) {
+
+                //Tabellenzeize Anfang
+
+                tab += "<tr>";
+
+                for (let sp = 0; sp < daten[0].length; sp++) {
+
+                    tab += "<td>" + daten[z][sp] + "</td>";
+
+                }
+
+                //del
+
+                if (anzDel) {
+
+                    tab +=
+
+                        "<td onclick='del(" +
+
+                        z +
+
+                        ")' class='del' style='cursor:pointer'>&#128465;</td>";
+
+                }
+
+                if (anzEdit) {
+
+                    tab +=
+
+                        "<td onclick='edit(" +
+
+                        z +
+
+                        ")' class='edit'  style='cursor:pointer'>&#9998; </td>";
+
+                }
+
+                tab += "</tr>";
+
+                //Tabellenzeize Ende
+
+            }
+
+            tab += "</table>";
+
+            return tab;
+
+        }
+
+        function del(i) {
+
+            if (confirm("Bist du sicher?")) {
+
+                joggenAlle.splice(i, 1);
+
+                localStorage.setItem("joggen", JSON.stringify(joggenAlle));
+
+                document.getElementById("tab").innerHTML = makeTab(
+
+                    joggenAlle,
+
+                    true,
+
+                    true,
+
+                    kopf
+
+                );
+
+            }
+
+        }
+
+        function edit(i) {
+
+            document.getElementById("datum").value = joggenAlle[i][0];
+
+            document.getElementById("strecke").value = joggenAlle[i][1];
+
+            document.getElementById("zeit").value = joggenAlle[i][2];
+
+            document.getElementById("ort").value = joggenAlle[i][3];
+
+            document.getElementById("bem").value = joggenAlle[i][4];
+
+            document.getElementById("ok").innerText = "edit";
+
+            editieren = i;
+
+        }
+
+        //Hauptprogramm
+
+        let editieren = -1;
+
+        let joggenAlle = [];
+
+        let lsJoggen = localStorage.getItem("joggen");
+
+        let kopf = ["Datum", "Strecke", "Zeit", "Ort", "Bem", "Delete", "Edit"];
+
+        if (lsJoggen != null) {
+
+            joggenAlle = JSON.parse(lsJoggen);
+
+        }
+
+        document.getElementById("tab").innerHTML = makeTab(
+
+            joggenAlle,
+
+            true,
+
+            true,
+
+            kopf
+
+        );
+
+        document
+
+            .getElementById("form1")
+
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                let jog = [];
+
+                let dat = document.getElementById("datum").value;
+
+                let str = document.getElementById("strecke").value;
+
+                let zeit = document.getElementById("zeit").value;
+
+                let ort = document.getElementById("ort").value;
+
+                let bem = document.getElementById("bem").value;
+
+                jog.push(dat);
+
+                jog.push(str);
+
+                jog.push(zeit);
+
+                jog.push(ort);
+
+                jog.push(bem);
+
+                if (editieren == -1) {
+
+                    joggenAlle.push(jog);
+
+                } else {
+
+                    joggenAlle[editieren] = jog;
+
+                    editieren = -1;
+
+                    document.getElementById("ok").innerText = "ok";
+
+                }
+
+                localStorage.setItem("joggen", JSON.stringify(joggenAlle));
+
+                console.log(joggenAlle);
+
+                document.getElementById("tab").innerHTML = makeTab(
+
+                    joggenAlle,
+
+                    true,
+
+                    true,
+
+                    kopf
+
+                );
+
+                document.getElementById("datum").value = "";
+
+                document.getElementById("strecke").value = "";
+
+                document.getElementById("zeit").value = "";
+
+                document.getElementById("ort").value = "";
+
+                document.getElementById("bem").value = "";
+
+            });
+
+    </script>
+
+</body>
+
+</html>

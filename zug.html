@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <label for="zz">KM eingeben</label>
+<input type="number" id="zz">
+<button onclick="berechnen()">berechnen</button>
+<div id="info"></div>
+
+<script>
+    function berechnen() {
+        let km = document.getElementById("zz").value;
+        let preise = 0;
+        let preiseGeru = "";
+        if (km <= 100) {
+            preise = km * 0.7;
+        } else if (km < 200) {
+            preise = km * 0.5;
+        } else {
+            preise = km * 0.3;
+        }
+        preiseGeru = preise.toFixed(2);
+        preiseGeru = preiseGeru.replace(".", ",");
+        document.getElementById("info").innerText = "Preis: " + preiseGeru + " €";
+    }
+</script>
+
+
+
+
+
+
+
+</body>
+
+</html>

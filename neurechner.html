@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Taschenrechner</title>
+
+
+  <style>
+    #rech {
+
+      margin: 0 auto;
+
+     font-size: 20px;
+
+      padding: 10px;
+
+      max-width: 400px;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+
+    input {
+      border-radius: 10px;
+      height: 50px;
+
+
+    }
+
+
+    div {
+
+      width: 100%;
+
+      margin: 0 auto;
+
+    }
+
+
+    .but1 {
+
+      width: 40px;
+
+      margin-top: 5px;
+
+      text-align: center;
+
+    }
+
+
+    .but2 {
+
+      width: 16%;
+      padding: 10px;
+      margin: 2px;
+      font-size: 15px;
+      text-align: center;
+      border-radius: 5px;
+    }
+
+    #anz {
+      width: 70%;
+      text-align: center;
+
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div id="rech">
+
+    <input id="anz" />
+
+
+
+    <div>
+
+      <button class="but2" type="button" onclick="(anzC)" id="tpr">%</button>
+
+      <button class="but2" type="button" onclick="(anzC)" id="tce">CE</button>
+
+      <button class="but2" type="button" onclick="tcC()" id="tc">C</button>
+
+      <button class="but2" type="button" onclick="(anzC)" id="tge">X</button>
+
+    </div>
+
+    <div>
+
+      <button class="but2" type="button" onclick="tkeC()" id="tke">
+
+        1/x
+
+      </button>
+
+      <button class="but2" type="button" onclick="tquC()" id="tqu">x²</button>
+
+      <button class="but2" type="button" onclick="twuC()" id="twu">
+
+        2vX
+
+      </button>
+
+      <button class="but2" type="button" onclick="(anzC)" id="tge">/</button>
+
+    </div>
+
+
+    <div>
+
+      <button class="but2" type="button" onclick="tzahlen(7)" id="t7">
+
+        7
+
+      </button>
+
+      <button class="but2" type="button" onclick="tzahlen(8)" id="t8">
+
+        8
+
+      </button>
+
+      <button class="but2" type="button" onclick="tzahlen(9)" id="t9">
+
+        9
+
+      </button>
+
+      <button class="but2" type="button" onclick="(anzC)" id="tma">X</button>
+
+    </div>
+
+    <div>
+
+      <button class="but2" type="button" onclick="tzahlen(4)" id="t4">
+
+        4
+
+      </button>
+
+      <button class="but2" type="button" onclick="tzahlen(5)" id="t5">
+
+        5
+
+      </button>
+
+      <button class="but2" type="button" onclick="tzahlen(6)" id="t6">
+
+        6
+
+      </button>
+
+      <button class="but2" type="button" onclick="anzC(tmi)" id="tmi">-</button>
+
+    </div>
+
+    <div>
+
+      <button class="but2" type="button" onclick="tzahlen(3)" id="t3">
+
+        3
+
+      </button>
+
+      <button class="but2" type="button" onclick="tzahlen(2)" id="t2">
+
+        2
+
+      </button>
+
+      <button class="but2" type="button" onclick="tzahlen(1)" id="t1">
+
+        1
+
+      </button>
+
+      <button class="but2" type="button" onclick="tplC()" id="tpl">+</button>
+
+    </div>
+
+    <div>
+
+      <button class="but2" type="button" onclick="tvwC()" id="tvw">
+
+        +/-
+
+      </button>
+
+      <button class="but2" type="button" onclick="tzahlen(0)" id="t0">
+
+        0
+
+      </button>
+
+      <button class="but2" type="button" onclick="tzahlen(',')" id="tko">
+
+        ,
+
+      </button>
+
+      <button class="but2" type="button" onclick="tglC()" id="tgl" style="background-color: blue;">=</button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    "use strict";
+
+    function tzahlen(zahl) {
+
+
+
+      let wAus = document.getElementById("anz").value;
+
+      if (wAus.indexOf(",") == -1) {
+
+        document.getElementById("anz").value = wAus + ",";
+
+      } else {
+
+        document.getElementById("anz").value = zahl;
+
+      }
+
+    }
+
+    function tcC() {
+
+      document.getElementById("anz").value = 0;
+
+    }
+
+    function tkeC() {
+
+      let wAus = document.getElementById("anz").value;
+
+      //let ke = 1 / wAus; Berechnung
+
+      document.getElementById("anz").value = 1 / wAus;
+
+    }
+
+    function tquC() {
+
+      let wAus = document.getElementById("anz").value;
+
+      document.getElementById("anz").value = wAus * wAus;
+
+    }
+
+    function twuC() {
+
+      let wAus = document.getElementById("anz").value;
+
+      let quw = Math.sqrt(wAus);
+
+      document.getElementById("anz").value = quw;
+
+    }
+
+    function tvwC() {
+
+      let wAus = document.getElementById("anz").value;
+
+      document.getElementById("anz").value = wAus * -1;
+
+    }
+
+    function tplC() {
+
+      let wAus = document.getElementById("anz").value;
+
+      op = "+";
+
+      zahl1 = 1 * wAus;
+
+      tcC();
+
+    }
+
+    function tmiC() {
+
+      let wAus = document.getElementById("anz").value;
+
+      op = "-";
+
+      zahl1 = 1 * wAus;
+
+      tcC();
+
+    }
+
+    function tglC() {
+
+      let wAus = document.getElementById("anz").value;
+
+      let erg = 0;
+
+      wAus = 1 * wAus;
+
+      if (op == "+") {
+
+        erg = zahl1 + wAus;
+
+      }
+
+      if (op == "-") {
+
+        erg = zahl1 - wAus;
+
+      }
+
+      document.getElementById("anz").value = erg;
+
+    }
+
+    //Programm
+
+    let zahl1 = 0;
+
+    let op = "";
+
+    tcC(); //setzt Null
+
+  </script>
+
+</body>
+
+</html>

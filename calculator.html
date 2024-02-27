@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de" manifest="cache.manifest">
+
+
+
+<!-- CACHE MANIFEST
+
+start.html
+
+css./style.css
+
+img/logo.jpg -->
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<style>
+    form {
+        background-color: yellow;
+        width: 80%;
+        padding: 20px;
+        text-align: center;
+        align-items: center;
+
+    }
+
+    form input {
+        width: 15%;
+        padding: 10px;
+        margin: 1px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 500;
+        text-align: center;
+        align-items: center;
+    }
+</style>
+
+<body>
+
+    <form name="calculator">
+
+        <input type="text" name="input" style="width: 70%;"> <br> <br>
+
+        <br>
+        <input type="button" value="%" onclick="calculator.input.value=+'%'">
+        <input type="button" value="CE" onclick="calculator.input.value=''">
+        <input type="button" value="C" onclick="calculator.input.value=''">
+        <input type="button" value="Delete " onclick="calculator.input.value=''">
+        <br>
+
+        <input type="button" value="1/x" onclick="calculator.input.value+='1/x'">
+        <input type="button" value="x2" onclick="calculator.input.value+='x2'">
+        <input type="button" value="2xv" onclick="calculator.input.value+='2xv'">
+        <input type="button" value="/" onclick="calculator.input.value+='/'">
+        <br>
+        <input type="button" value="7" onclick="calculator.input.value+='7'">
+        <input type="button" value="8" onclick="calculator.input.value+='8'">
+        <input type="button" value="9" onclick="calculator.input.value+='9'">
+        <input type="button" value="*" onclick="calculator.input.value+='*'">
+        <br>
+        <input type="button" value="4" onclick="calculator.input.value+='4'">
+        <input type="button" value="5" onclick="calculator.input.value+='5'">
+        <input type="button" value="6" onclick="calculator.input.value+='6'">
+        <input type="button" value="-" onclick="calculator.input.value+='-'">
+        <br>
+        <input type="button" value="3" onclick="calculator.input.value+='3'">
+        <input type="button" value="2" onclick="calculator.input.value+='2'">
+        <input type="button" value="1" onclick="calculator.input.value+='1'">
+        <input type="button" value="+" onclick="calculator.input.value+='+'">
+        <br>
+        <input type="button" value="+/-" onclick="calculator.input.value+='+/-'">
+        <input type="button" value="0" onclick="calculator.input.value+='0'">
+        <input type="button" value="." onclick="calculator.input.value+='.'">
+        <input type="button" value="=" onclick="calculator.input.value= eval 
+        (calculator.input.value)">
+        <br>
+
+
+
+    </form>
+
+</body>
+
+</html>

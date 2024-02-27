@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>List</title>
+</head>
+<style>
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 10px;
+        padding: 10px;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    input {
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    #ok {
+        width: 200px;
+        border-radius: 20px;
+        background-color: aqua;
+        margin-top: 10px;
+
+
+    }
+
+    table {
+        border-radius: 10px;
+    }
+
+    table th {
+
+        background-color: yellow;
+        width: 100px;
+        height: 40px;
+        border-radius: 5px;
+    }
+
+    table td {
+        height: 25px;
+        text-align: center;
+        cursor: pointer;
+        background-color: aqua;
+        color: #7f8c8d;
+
+    }
+</style>
+
+<body>
+    <div class="grid">
+        <div>
+            <h1>Shoping List</h1>
+        </div>
+        <div>
+            <form id="form">
+
+
+                <input type="number" id="nr" placeholder="Anzahl der Produkte ">
+                <br>
+                <br>
+
+                <input type="text" id="list" placeholder="produkt Eingeben">
+                <div></div>
+
+                <button type="submit" id="ok">Ok</button>
+
+            </form>
+        </div>
+        <div id="tab"></div>
+    </div>
+</body>
+<script>
+    "use strict";
+
+
+    // تابع برای ساخت جدول// funktion für Table Bauen
+    function makeTable(data, Del, Edit, kopf = []) {
+        let tab = "<table border='2'>";
+
+        // ساخت سربرگ// Kopf Bauen
+        if (kopf.length != 0) {
+            tab += "<tr>";
+            for (let i = 0; i < kopf.length; i++) {
+                tab += "<th>" + kopf[i] + "</th>";
+            }
+            tab += "</tr>";
+        }
+
+        // ساخت سطرهای جدول//Row Bauen
+        for (let z = 0; z < data.length; z++) {
+            tab += "<tr>";
+
+            for (let sp = 0; sp < data[z].length; sp++) {
+                tab += "<td>" + data[z][sp] + "</td>";
+            }
+
+            if (Del) {
+                tab += "<td onclick='del(" + z + ")' class='del'>🗑</td>";
+            }
+
+            if (Edit) {
+                tab += "<td onclick='edit(" + z + ")' class='edit'>✎</td>";
+            }
+
+            tab += "</tr>";
+        }
+
+        tab += "</table>";
+        return tab;
+    }
+
+
+
+    // تابع برای حذف سطر //funktion für löschet Row
+    function del(z) {
+        if (confirm("Bist du sicher?")) {
+            shoping.splice(z, 1);//Dieser Code entfernt den Artikel am Index „z“ aus dem „shoping“-Array
+            localStorage.setItem("shoping", JSON.stringify(shoping));//speichert ein Array namens „shopping“ als JSON-String im lokalen Speicher (LocalStorage)
+            document.getElementById("tab").innerHTML = makeTable(shoping, true, true, kopf);
+        }
+    }
+
+    // تابع برای ویرایش سطر//funktion für edit Row
+    function edit(z) {
+        document.getElementById("nr").value = shoping[z][0];
+        document.getElementById("list").value = shoping[z][1];//Code fügt den zweiten Wert des Artikels am Z-Index des Shopping-Arrays in den Eintrag mit der ID-Liste ein
+        document.getElementById("ok").innerText = "edit";
+        editieren = z;
+    }
+
+
+
+    // Haupprogram //برنامه اصلی
+
+    let shoping = [];//leer array name shoping
+
+    let lsshoping = localStorage.getItem("shoping");//Code ruft den mit dem Shoping-Schlüssel in LocalStorage gespeicherten Artikel ab und platziert ihn in der Variablen lsshoping
+
+    let editieren = -1;
+
+    if (lsshoping != null) {//Wenn lsshoping nicht null ist, wird es von einer JSON-Zeichenfolge in ein JavaScript-Objekt konvertiert und der shoping-Variablen zugewiesen. اگر lsshoping تهی نباشد، //آن را از یک رشته JSON به یک شیء جاوا اسکریپت تبدیل می‌کند و آن را به متغیر shoping اختصاص می‌دهد.
+        shoping = JSON.parse(lsshoping);
+    }
+
+    document.getElementById("ok").addEventListener("click", function () {
+        let nr = document.getElementById("nr").value;
+        let list = document.getElementById("list").value;
+
+        if (editieren == -1) {
+            shoping.push([nr, list]);
+        } else {
+            shoping[editieren] = [nr, list];
+            document.getElementById("ok").innerText = "ok";
+            editieren = -1;
+        }
+
+        localStorage.setItem("shoping", JSON.stringify(shoping));
+        document.getElementById("tab").innerHTML = makeTable(shoping, true, true, kopf);
+    });
+
+    let kopf = ["Number", "Produkt Name", "Del", "Edit"]
+    document.getElementById("tab").innerHTML = makeTable(shoping, true, true, kopf);
+
+
+    
+
+</script>
+
+</html>

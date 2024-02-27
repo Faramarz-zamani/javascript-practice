@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+
+    <style>
+        .hcform {
+
+            margin: 1rem;
+
+            padding: 1rem;
+
+            display: grid;
+
+            grid-template-columns: auto 1fr;
+
+            gap: 1rem;
+
+        }
+
+        table th {
+            background-color: yellow;
+            width: 100px;
+            height: 30px;
+        }
+
+        table td {
+            height: 25px;
+            text-align: center;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>shopingndenverwaltung</h1>
+
+    <form class="hcform">
+
+        <label for="na">Name</label>
+
+        <input type="text" id="na" name="na" />
+
+        <label for="vo">Vorname</label>
+
+        <input type="text" id="vo" name="vo" />
+
+        <label for="ort">Ort</label>
+
+        <input type="text" id="ort" name="ort" />
+
+        <div></div>
+
+        <button type="button" name="ok" id="ok">ok</button>
+
+    </form>
+
+    <div id="table"></div>
+
+    <script>
+
+        "use strict";
+
+        function makeTab(daten, anzDel, anzEdit, kopf = []) {//Es wird die Funktion makeTab definiert, die als Eingabe einen Parameter namens kopf akzeptiert.
+            console.log(kopf);// Bei dieser Funktion wird der Konsole eine Meldung mit dem Wert kopf angezeig
+
+            //Tabelle anzeigen
+
+            let tab = "<table border='1'>";//diese Codezeile erstellt eine HTML-Zeichenfolge, die eine Tabelle mit einem Rand von eins enthält
+
+
+
+            //Kopf bauen
+
+            if (kopf.length != 0) {
+
+                tab += "<tr>";
+
+                for (let k = 0; k < kopf.length; k++) {
+
+                    tab += "<th>" + kopf[k] + "</th>";
+
+                }
+
+                tab += "</tr>";
+            }
+
+            for (let z = 0; z < daten.length; z++) {//Die erste Anweisung : Diese Anweisung  definiert eine Zählervariable, bevor die Schleife gestartet wird. Diese Anweisung wird nur einmal ausgeführt.
+                //Bedingung: Die Bedingung, die die Ausführung des Codeblocks bestimmt. Wenn die Bedingung wahr ist, wird die Schleife fortgesetzt.
+                // Ausdruck nach der Ausführung (updateExpression): Dieser Ausdruck wird ausgeführt, nachdem der Codeblock ausgeführt wurde. Es wird normalerweise verwendet, um den Wert einer Zählervariablen zu erhöhen oder zu verringern.
+                //عبارت اول: این عبارت یک متغیر شمارنده را قبل از شروع حلقه مقداردهی می‌کند یا تعریف می‌کند. این عبارت تنها یک بار اجرا می‌شود.
+                // شرط (condition): شرطی که برای اجرای بلاک کد تعیین می‌کند. اگر شرط صحیح باشد، حلقه ادامه پیدا می‌کند.
+                // عبارت پس از اجرا (updateExpression): این عبارت پس از اجرای بلاک کد اجرا می‌شود. معمولاً برای افزایش یا کاهش مقدار متغیر شمارنده استفاده می‌شود./ /
+
+                //Tabellenzeize Anfang
+
+                tab += "<tr>";//Diese Codezeile hinzufügt der Tabelle eine neue Zeile 
+
+                for (let sp = 0; sp < daten[0].length; sp++) {//diese Codezeile hinzufügt den Wert für das angegebene Feld (z. B. Vorname, Nachname oder Adresse) zur aktuellen Zeile. 
+
+                    tab += "<td>" + daten[z][sp] + "</td>";
+
+                }
+
+                //löschen button
+                if (anzDel) {
+
+                    tab += "<td onclick='del(" + z + ")' class='del'>&#128465;</td>";
+
+                }
+
+                if (anzEdit) {
+
+                    tab += "<td onclick='edit(" + z + ")' class='edit'>&#9998; </td>";
+
+                }
+
+                tab += "</tr>";
+
+                //Tabellenzeize Ende
+
+            }
+
+            tab += "</table>";
+
+            return tab;
+
+        }
+        function del(z) {
+
+            if (confirm("Bist du sicher?")) {
+
+                shoping.splice(z, 1);
+
+                localStorage.setItem("shoping", JSON.stringify(shoping));
+
+                document.getElementById("table").innerHTML = makeTab(shoping, true, true, kopf);
+
+            }
+
+        }
+
+
+        function edit(z) {
+
+            document.getElementById("na").value = shopingnden[z][0];
+
+            document.getElementById("vo").value = shopingnden[z][1];
+
+            document.getElementById("ort").value = shopingnden[z][2];
+
+            document.getElementById("ok").innerText = "edit";
+
+            editieren = z;
+
+        }
+
+
+        //Hauptprogramm
+
+        let shoping = [];
+
+        let lsshoping = localStorage.getItem("shoping");//Diese Codezeile ruft shopingndeninformationen aus einer in localStorage gespeicherten Zeichenfolge mit dem Namen shopingnden ab. Diese Informationen werden dann der Variablen lsshopingnden zugewiesen
+
+
+        let editieren = -1;
+
+        if (lsshoping != null) {
+
+            shoping = JSON.parse(lsshoping);//diese Codezeile ruft shopingndeninformationen aus einer in localStorage gespeicherten Zeichenfolge mit dem Namen lsshopingnden ab. Diese Informationen werden dann der shopingndenvariablen zugewiesen.
+
+        }
+
+
+        document.getElementById("ok").addEventListener("click", function () {//Diese Codezeile hinzufügt der button „OK“ einen Ereignis-Listener . Wenn der Benutzer auf diese Button klickt, wird die angegebene Funktion  aufgerufen. Diese Funktion kann Vorgänge wie das Sammeln von Informationen aus Formulareingabefeldern und deren Speicherung ausführen.
+
+            let shoping = [];
+
+            let na = document.getElementById("na").value;//diese Codezeile weist der Variablen (na) - den im Feld „Name“ des Formulars eingegebenen Wert zu
+
+            let vo = document.getElementById("vo").value;
+
+            let ort = document.getElementById("ort").value;
+
+            shoping.push(na);//Diese Codezeile hinzufügt (den im Feld „Name“ eingegebenen) Wert zum shoping-Array 
+
+            shoping.push(vo);
+
+            shoping.push(ort);
+
+            shoping.push(shoping);
+
+            if (editieren == -1) {
+
+                shoping.push(shoping); //neuer DS = -1
+
+            } else {
+
+                shoping[editieren] = shoping;
+
+                document.getElementById("ok").innerText = "ok";
+
+                editieren = -1;
+
+            }
+
+
+            localStorage.setItem("shoping", JSON.stringify(shoping));//Diese Funktion konvertiert einen JSON-String in ein JavaScript-Objekt.
+
+            document.getElementById("table").innerHTML = makeTab(shoping, true, true, kopf);
+
+
+
+        });
+
+
+
+        let kopf = ["Name", "Vorname", "Ort", "Del", "Edit"]
+        document.getElementById("table").innerHTML = makeTab(shoping, true, true, kopf
+        );//diese Codezeile aktualisiert den Inhalt der Tabelle mithilfe der Funktion makeTab()
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>

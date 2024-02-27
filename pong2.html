@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            overflow: hidden;
+        }
+        .ball {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            left: 0;
+            top: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="ball"></div>
+    </div>
+    <script>
+        const ball = document.querySelector('.ball');
+        const container = document.querySelector('.container');
+        const ballDiameter = 20;
+        const containerWidth = 400;
+
+        let x = 0;
+        let dx = 1;
+
+        function moveBall() {
+            x += dx;
+            if (x <= 0 || x >= containerWidth - ballDiameter) {
+                dx *= -1;
+            }
+            ball.style.left = x + 'px';
+        }
+
+        setInterval(moveBall, 10);
+    </script>
+</body>
+</html>

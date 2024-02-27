@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste</title>
+</head>
+<style>
+    nav,
+    main {
+        background-color: bisque;
+        display: grid;
+
+        border-radius: 20px;
+        width: 500px;
+        justify-content: center;
+    }
+
+    nav>ul {
+        list-style-type: none;
+        display: flex;
+
+    }
+
+    nav>ul>li {
+        border: 1px solid gray;
+        padding: 5px;
+        margin: 20px;
+        border-radius: 5px;
+    }
+
+    #ok {
+        width: 50px;
+    }
+
+    #productInput {
+        width: 240px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid;
+    }
+
+
+
+    button {
+
+        background-color: aqua;
+        border-radius: 10px;
+        width: 250px;
+        padding: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 5px;
+    }
+</style>
+
+<body>
+
+    <nav>
+        <ul>
+            <li id="bAusg">Ausgabe</li>
+            <li id="bEing">Eingabe</li>
+
+        </ul>
+
+    </nav>
+
+    <main>
+        <div id="divAusg">Ausgabe</div>
+        <div id="divEing" onclick="Eingabe()">Eingabe</div>
+
+        <input type="text" id="productInput" placeholder="Produkts Eingeben">
+        <button onclick="addProduct()" id="ok">OK</button>
+    </main>
+
+
+    <script>
+
+        function showProduct() {//نمایش خریدها
+            let r = "";//کد جدول + کد نمایش محصولات+ کد ساخت کلید
+
+            for (let i = 0; i < produkt.length; i++) {
+                r += "<button onclick='removeProduct(" + i + ")'>" + produkt[i] + "  🗑️ </button><br>";
+            }
+            return r;
+
+        }
+
+        function removeProduct(index) { // حذف محصول
+            produkt.splice(index, 1);
+            document.getElementById("divAusg").innerHTML = showProduct();
+        }
+
+        function addProduct() { // اضافه کردن محصول
+            let newProduct = document.getElementById("productInput").value;
+            produkt.push(newProduct);
+            document.getElementById("divAusg").innerHTML = showProduct();
+        }
+
+
+        //کد اصلی
+
+        let produkt = ["1 x Butter ", "2 x Brot"];
+
+        document.getElementById("divAusg").innerHTML = showProduct();
+
+        document.getElementById("divEing").style.display = "none";//دیو را در برنامه مخفی می کند
+
+        document.getElementById("bEing").addEventListener("click", function () {
+            document.getElementById("divEing").style.display = "block";
+            document.getElementById("divAusg").style.display = "none";
+            document.getElementById("productInput").style.display = "block";
+            document.getElementById("ok").style.display = "block";
+        });//ظاهر کردن کلمه ورودی با فشار دکمه 
+        document.getElementById("bAusg").addEventListener("click", function () {
+            document.getElementById("divEing").style.display = "none";
+            document.getElementById("divAusg").style.display = "block";
+            document.getElementById("productInput").style.display = "none";
+            document.getElementById("ok").style.display = "none";
+        });
+
+
+    </script>
+
+</body>
+
+</html>

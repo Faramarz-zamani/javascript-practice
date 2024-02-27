@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+
+  </head>
+
+  <body>
+
+    <h1>Form 1</h1>
+
+    <form action="">
+
+      <label for="na">Name:</label>
+
+      <input type="number" id="na" name="na" min="10" max="100" required />
+
+      <button name="ok" type="button" onclick="test1()" id="ok">ok</button>
+
+    </form>
+
+    <h1>Form 2</h1>
+
+    <form onsubmit="event.preventDefault();test1();" class="hcform">
+
+      <label for="na">Name</label>
+
+      <input type="number" id="na" name="na" min="10" max="100" required />
+
+      <button name="ok" id="ok">ok</button>
+
+    </form>
+
+    <h1>Form 3</h1>
+
+    <form id="form3" class="hcform">
+
+      <label for="na">Name</label>
+
+      <input type="number" id="na" name="na" min="10" max="100" required />
+
+      <button name="ok" id="ok">ok</button>
+
+    </form>
+
+    <script>
+
+      "use strict";
+
+      function test1() {
+
+        alert(88);
+
+      }
+
+      //Hauptprogramm
+
+      document.getElementById("form3").addEventListener("submit", function (event) {
+
+          event.preventDefault();//Codes verhindert diese Zeile die Formularübermittlung (was das Standardverhalten des „submit“-Ereignisses ist), sodass Sie Ihren Code zuerst ausführen können.
+
+          alert(99);
+
+        });
+
+    </script>
+
+  </body>
+
+</html>

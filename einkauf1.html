@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+
+    <style>
+
+      nav,
+
+      main {
+
+        max-width: 600px;
+
+        margin: 0 auto;
+
+        background-color: antiquewhite;
+
+      }
+
+      nav > ul {
+
+        list-style-type: none;
+
+        display: flex;
+
+      }
+
+      nav > ul > li {
+
+        border: 1px solid gray;
+
+        padding: 5px;
+
+        margin: 20px;
+
+      }
+
+      .bProd {
+
+        display: block;
+
+        width: 100%;
+
+        margin: 10px 0;
+
+        font-size: 2rem;
+
+        padding: 0.5rem;
+
+        border-radius: 10px;
+
+        display: grid;
+
+        grid-template-columns: 1fr 50px;
+
+      }
+
+      #hcform {
+
+        display: grid;
+
+      }
+
+      #hcform > * {
+
+        margin: 10px 0;
+
+        font-size: 2rem;
+
+        padding: 0.5rem;
+
+        border-radius: 10px;
+
+      }
+
+    </style>
+
+  </head>
+
+  <body>
+
+    <nav>
+
+      <ul>
+
+        <li id="bAusg">Ausgabe</li>
+
+        <li id="bEing">Eingabe</li>
+
+      </ul>
+
+    </nav>
+
+    <main>
+
+      <div id="divAusg">Ausgabe</div>
+
+      <div id="divEing">
+
+        <form id="hcform">
+
+          <input
+
+            type="text"
+
+            id="prod"
+
+            name="prod"
+
+            placeholder="Produkt eingeben"
+
+            required
+
+          />
+
+          <button name="ok" id="ok">ok</button>
+
+        </form>
+
+      </div>
+
+    </main>
+
+    <script>
+
+      "use strict";
+
+      function showProduct() {
+
+        let r = "";
+
+        for (let z = 0; z < produkt.length; z++) {
+
+          r +=
+
+            "<button class='bProd'><div>" +
+
+            produkt[z] +
+
+            "</div><span onclick='del(" +
+
+            z +
+
+            ")'>&#128465;</span></button>";
+
+        }
+
+        return r;
+
+      }
+
+      function del(i) {
+
+        produkt.splice(i, 1);
+
+        localStorage.setItem("produkt", JSON.stringify(produkt));
+
+        document.getElementById("divAusg").innerHTML = showProduct();
+
+      }
+
+      //Hauptprogramm
+
+      let produkt = [];
+
+      let lsprodukt = localStorage.getItem("produkt");
+
+      if (lsprodukt != null) {
+
+        produkt = JSON.parse(lsprodukt);
+
+      }
+
+      document.getElementById("divAusg").innerHTML = showProduct();
+
+      document.getElementById("divEing").style.display = "none";
+
+      document.getElementById("bEing").addEventListener("click", function () {
+
+        document.getElementById("divEing").style.display = "block";
+
+        document.getElementById("divAusg").style.display = "none";
+
+      });
+
+      document.getElementById("bAusg").addEventListener("click", function () {
+
+        document.getElementById("divAusg").innerHTML = showProduct();
+
+        document.getElementById("divEing").style.display = "none";
+
+        document.getElementById("divAusg").style.display = "block";
+
+      });
+
+      document
+
+        .getElementById("hcform")
+
+        .addEventListener("submit", function (event) {
+
+          let prod = document.getElementById("prod").value;
+
+          event.preventDefault();
+
+          produkt.push(prod);
+
+          document.getElementById("prod").value = "";
+
+          localStorage.setItem("produkt", JSON.stringify(produkt));
+
+        });
+
+    </script>
+
+  </body>
+
+</html>

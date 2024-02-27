@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Document</title>
+
+  <style>
+    .del,
+    .edit {
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>Temperaturerfassung</h1>
+
+  <input type="text" id="temp" />
+
+  <button id="ok">ok</button>
+
+  <button id="del">del</button>
+
+  <div id="tab"></div>
+
+
+  <script>
+
+    "use strict";
+
+    function anzeige() {
+
+      let ausg = "<table border='1'>";
+
+      ausg +=
+
+        "<tr><th>L.Nr.</th><th>Temperatur</th><th>del</th><th>edit</th></tr>";
+
+      for (let z = 0; z < temp.length; z++) {
+
+        ausg += "<tr>";
+
+        ausg += "<td>" + (z + 1) + ".</td>";
+
+        ausg += "<td>" + temp[z] + "</td>";
+
+        ausg += "<td onclick='del(" + z + ")' class='del'>&#128465;</td>";
+
+        ausg += "<td onclick='edit(" + z + ")' class='edit'>&#9998; </td>";
+
+        ausg += "</tr>";
+
+      }
+
+      ausg += "</table>";
+
+      document.getElementById("tab").innerHTML = ausg;
+
+    }
+
+    function del(z) {
+
+      let jn;
+
+      jn = confirm("wirklich löschen?"); //<dialog></dialog>
+
+      if (jn) {
+
+        temp.splice(z, 1);
+
+        localStorage.setItem("temp", JSON.stringify(temp));
+
+        anzeige();
+
+      }
+
+    }
+
+    function edit(z) {
+
+      document.getElementById("temp").value = temp[z];
+
+      document.getElementById("ok").innerText = "edit";
+
+      editID = z;
+
+    }
+
+    //Hauptprogramm
+
+    let temp = [];
+
+    let editID = -1;
+
+    let lst = localStorage.getItem("temp");
+
+    if (lst != null) {
+
+      temp = JSON.parse(lst);
+
+    }
+
+    console.log(temp);
+
+    document.getElementById("ok").addEventListener("click", function () {
+
+      let jTemp = "";
+
+      let eTemp = document.getElementById("temp").value;
+
+      if (eTemp != "") {
+
+        if (editID == -1) {
+
+          temp.push(eTemp);
+
+        } else {
+
+          temp[editID] = document.getElementById("temp").value;
+
+          document.getElementById("ok").innerText = "ok";
+
+          //geänderte Temp in Array schreiben
+
+          //Button of ok setzen
+
+          editID = -1;
+
+        }
+
+        document.getElementById("temp").value = "";
+
+        // LocalStorage
+
+        jTemp = JSON.stringify(temp);
+
+        localStorage.setItem("temp", jTemp);
+
+        console.log(temp);
+
+        anzeige();
+
+      }
+
+    });
+
+    document.getElementById("del").addEventListener("click", function () {
+
+      localStorage.removeItem("temp");
+
+      temp = [];
+
+      anzeige();
+
+    });
+
+    anzeige();
+
+  </script>
+
+</body>
+
+</html>

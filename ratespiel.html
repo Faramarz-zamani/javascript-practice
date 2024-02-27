@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+<body>
+
+    <label for="z">Random Number :</label>
+    <input type="number" id="z">
+    <button onclick="ZahlTest()"> Zahl testen</button>
+    <br><br>
+    <div id="info"></div>
+
+    <script>
+
+        function ZahlTest() {
+            let zahlUser = document.getElementById("z").value;
+            if (zahlUser > pczufallszahl) {
+                document.getElementById("info").innerText = "Zahl ist zu gross!!";
+                //alert("Zahl ist zu gross!!");
+
+            }
+            if (zahlUser < pczufallszahl) {
+                document.getElementById("info").innerText = "Zahl ist zu klein!!";
+                // alert("Zahl ist zu kein!!");
+
+            }
+            if (zahlUser == pczufallszahl) {
+                document.getElementById("info").style.color = "green";
+                document.getElementById("info").innerText =
+
+                    "Gewonnen mit " + anzVersuch + " Versuche!!";
+                //alert("Gewonnen  mit " + anzVersuch + "Versuche");
+            }
+        }
+
+        function zufallsZahl(maxZahl) {
+            let z = Math.random() * 20 + 1;
+            z = Math.floor(z);
+            return z;
+        }
+
+
+        let pczufallszahl = zufallsZahl(20);
+        let anzVersuch = 0;
+        console.log(pczufallszahl);
+
+
+    </script>
+</body>
+
+</html>

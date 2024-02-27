@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+
+
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+    <title>Document</title>
+
+
+    <style>
+        .hcform {
+
+            margin: 1rem;
+
+            padding: 1rem;
+
+            display: grid;
+
+            grid-template-columns: auto 1fr;
+
+            gap: 1rem;
+
+        }
+
+        table th {
+            background-color: yellow;
+            width: 100px;
+            height: 30px;
+        }
+
+        table td {
+            height: 25px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 38px;
+        }
+
+        #export {
+            background-color: lightcoral;
+        }
+
+        #import {
+            background-color: lightskyblue;
+        }
+
+        .button {
+            display: grid;
+            margin: 10px;
+            gap: 10px;
+            grid-template-columns: 1fr;
+        }
+
+        #exp {
+            background-color: aqua;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <h1>kontakt.html</h1>
+
+
+    <form class="hcform" id="form1">
+
+        <label for="anrede">Anrede:</label>
+
+
+        <select name="anrede" id="anrede">
+
+            <option>Herr</option>
+
+            <option>Frau</option>
+
+        </select>
+
+
+        <label for="name">Name:</label>
+
+
+        <input type="text" id="name" name="name" />
+
+
+        <label for="vorname">vorname:</label>
+
+
+        <input type="text" id="vorname" name="vorname" />
+
+
+        <label for="tel">Tel:</label>
+
+
+        <input type="tel" id="tel" name="tel" />
+
+
+        <label for="mail">mail:</label>
+
+
+        <input type="email" id="mail" name="mail" />
+
+        <div></div>
+        <button name="ok" id="ok">ok</button>
+        <div></div>
+        <input type="search" id="sw" placeholder="Kontakt Suchen" />
+
+    </form>
+
+
+    <div id="tab"></div>
+
+
+    <div class="button">
+
+        <button type="button" name="export" id="export" onclick="export1()">
+
+            Export
+
+        </button>
+
+
+        <button type="button" name="import" id="import" onclick="import1()">
+
+            Import
+
+        </button>
+
+    </div>
+
+    <textarea name="exp" id="exp" cols="72" rows="10"></textarea>
+
+    <script>
+
+        function import1() {
+
+            if (textareaAn) {
+
+                let csvText = document.getElementById("exp").value;
+
+                let arrz = csvText.split("\n");
+
+                //kontakt = [];
+
+                for (let z = 0; z < arrz.length; z++) {
+
+                    kontakt.push(arrz[z].split(";"));
+
+                }
+
+                console.log(kontakt);
+
+                localStorage.setItem("kontakt", JSON.stringify(kontakt));
+
+
+                kontaktTab = [];
+
+                for (let z = 0; z < kontakt.length; z++) {
+
+                    let arr = JSON.parse(JSON.stringify(kontakt[z]));
+
+                    arr[4] = "<a href='mailto:" + arr[4] + "'>" + arr[4] + "</a>";
+
+                    kontaktTab.push(arr);
+
+                }
+
+
+                document.getElementById("tab").innerHTML = makeTab(
+
+                    kontaktTab,
+
+
+                    true,
+
+
+                    true,
+
+
+                    kopf
+
+                );
+
+
+                document.getElementById("exp").style.display = "none";
+
+                textareaAn = false;
+
+            } else {
+
+                document.getElementById("exp").style.display = "block";
+
+                textareaAn = true;
+
+            }
+
+        }
+
+        function export1() {
+
+            if (textareaAn) {
+
+                document.getElementById("exp").style.display = "none";
+
+                textareaAn = false;
+
+            } else {
+
+                let csvText = "";
+
+                document.getElementById("exp").style.display = "block";
+
+                textareaAn = true;
+
+                for (let z = 0; z < kontakt.length; z++) {
+
+                    for (let sp = 0; sp < kontakt[0].length; sp++) {
+
+                        csvText += kontakt[z][sp] + ";";
+
+                    }
+
+                    csvText = csvText.substr(0, csvText.length - 1);
+
+                    csvText += "\n";
+
+                }
+
+                document.getElementById("exp").innerHTML = csvText;
+
+            }
+
+        }
+
+        function makeTab(daten, anzDel, anzEdit, kopf = []) {
+
+            console.log(kopf);
+
+
+            //Tabelle anzeigen
+
+
+            let tab = "<table border='1'>";
+
+
+            //Kopf bauen
+
+
+            if (kopf.length != 0) {
+
+                tab += "<tr>";
+
+
+                for (let k = 0; k < kopf.length; k++) {
+
+                    tab += "<th>" + kopf[k] + "</th>";
+
+                }
+
+
+                tab += "</tr>";
+
+            }
+
+
+            tab += "</tr>";
+
+
+            for (let z = 0; z < daten.length; z++) {
+
+                //Tabellenzeize Anfang
+
+
+                tab += "<tr>";
+
+
+                for (let sp = 0; sp < daten[0].length; sp++) {
+
+                    tab += "<td>" + daten[z][sp] + "</td>";
+
+                }
+
+
+                //del
+
+
+                if (anzDel) {
+
+                    tab +=
+
+                        "<td onclick='del(" +
+
+                        z +
+
+                        ")' class='del' style='cursor:pointer'>🗑️</td>";
+
+                }
+
+
+                if (anzEdit) {
+
+                    tab +=
+
+                        "<td onclick='edit(" +
+
+                        z +
+
+                        ")' class='edit'  style='cursor:pointer'>&#9998; </td>";
+
+                }
+
+
+                tab += "</tr>";
+
+
+                //Tabellenzeize Ende
+
+            }
+
+
+            tab += "</table>";
+
+
+            return tab;
+
+        }
+
+        function del(i) {
+
+            if (confirm("Bist du sicher?")) {
+
+                kontakt.splice(i, 1);
+
+
+                localStorage.setItem("kontakt", JSON.stringify(kontakt));
+
+
+                kontaktTab = [];
+
+                for (let z = 0; z < kontakt.length; z++) {
+
+                    let arr = JSON.parse(JSON.stringify(kontakt[z]));
+
+                    arr[4] = "<a href='mailto:" + arr[4] + "'>" + arr[4] + "</a>";
+
+                    kontaktTab.push(arr);
+
+                }
+
+
+                document.getElementById("tab").innerHTML = makeTab(
+
+                    kontaktTab,
+
+
+                    true,
+
+
+                    true,
+
+
+                    kopf
+
+                );
+
+            }
+
+        }
+
+        function edit(i) {
+
+            document.getElementById("anrede").value = kontakt[i][0];
+
+            document.getElementById("name").value = kontakt[i][1];
+
+            document.getElementById("vorname").value = kontakt[i][2];
+
+            document.getElementById("tel").value = kontakt[i][3];
+
+            document.getElementById("mail").value = kontakt[i][4];
+
+
+            document.getElementById("ok").innerText = "edit";
+
+
+            editieren = i;
+
+        }
+
+        //such in der Table
+
+        document.getElementById("sw").addEventListener("keyup", function () {
+
+            let zTr = document.querySelectorAll("#tab tr");
+
+            let sWort = document.getElementById("sw").value;
+
+            sWort = sWort.toLowerCase();
+
+            for (let z = 1; z < zTr.length; z++) {
+
+                let tx = zTr[z].innerText;
+
+                tx = tx.toLowerCase();
+
+                if (tx.indexOf(sWort) == -1) {
+
+                    zTr[z].style.display = "none";
+
+                } else {
+
+                    zTr[z].style.display = "table-row";
+
+                }
+
+                console.log(tx);
+
+            }
+
+
+
+        });
+
+
+        //Hauptprogramm
+
+        let editieren = -1;
+
+        let textareaAn = false;
+
+        let kontakt = [];
+
+        let kontaktTab = [];
+
+        let lskontakt = localStorage.getItem("kontakt");
+
+        let kopf = ["Anrede", "Name", "Vorname", "Tel.", "E.mail", "Del", "Edit"];
+
+        document.getElementById("exp").style.display = "none";
+
+        if (lskontakt != null) {
+
+            kontakt = JSON.parse(lskontakt);
+
+        }
+
+        kontaktTab = [];
+
+        for (let z = 0; z < kontakt.length; z++) {
+
+            let arr = JSON.parse(JSON.stringify(kontakt[z]));
+
+            arr[4] = "<a href='mailto:" + arr[4] + "'>" + arr[4] + "</a>";
+
+            kontaktTab.push(arr);
+
+        }
+
+
+        document.getElementById("tab").innerHTML = makeTab(
+
+            kontaktTab,
+
+            true,
+
+            true,
+
+            kopf
+
+        );
+
+
+        document
+
+
+            .getElementById("form1")
+
+
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                let kont = [];
+
+                let an = document.getElementById("anrede").value;
+
+                let nam = document.getElementById("name").value;
+
+                let vor = document.getElementById("vorname").value;
+
+                let tel = document.getElementById("tel").value;
+
+                let mail = document.getElementById("mail").value;
+
+                kont.push(an);
+
+                kont.push(nam);
+
+                kont.push(vor);
+
+                kont.push(tel);
+
+                kont.push(mail);
+
+                if (editieren == -1) {
+
+                    kontakt.push(kont);
+
+                } else {
+
+                    kontakt[editieren] = kont;
+
+                    editieren = -1;
+
+                    document.getElementById("ok").innerText = "ok";
+
+                }
+
+                localStorage.setItem("kontakt", JSON.stringify(kontakt));
+
+                console.log(kontakt);
+
+
+                kontaktTab = [];
+
+                for (let z = 0; z < kontakt.length; z++) {
+
+                    let arr = JSON.parse(JSON.stringify(kontakt[z]));
+
+                    arr[4] = "<a href='mailto:" + arr[4] + "'>" + arr[4] + "</a>";
+
+                    kontaktTab.push(arr);
+
+                }
+
+                document.getElementById("tab").innerHTML = makeTab(
+
+                    kontaktTab,
+
+                    true,
+
+                    true,
+
+                    kopf
+
+                );
+
+            });
+
+    </script>
+
+</body>
+
+</html>

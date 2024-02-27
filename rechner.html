@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        .hcform {
+            margin: 1rem;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            background-color: yellow;
+            border-radius: 20px;
+
+        }
+
+        .hcform input {
+            background-color: aquamarine;
+            border-radius: 20px;
+            padding: 5px;
+        }
+
+        button {
+            background-color: blueviolet;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .nummbers {
+            display: block;
+            justify-content: left;
+            padding: 10px;
+            margin: 5px
+        }
+
+        .nummbers button {
+            padding: 10px;
+            margin: 2px;
+        }
+        .button{
+            display: block;
+            justify-content: left;
+            padding: 20px;
+            margin: 5px
+        }
+        .button button {
+            padding: 20px;
+            margin: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <form class="hcform">
+        <label for="z1">Zahl1:</label>
+        <input type="number" id="z1" name="z1">
+        <label for="z2">Zahl2:</label>
+        <input type="number" id="z2" name="z2">
+        <p>Ergebnis:</p>
+        <p id="erg"></p>
+        <div class="nummbers">
+            <div>
+                <button>0</button>
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+
+            </div>
+            <div>
+                <button>4</button>
+                <button>5</button>
+                <button>6</button>
+                <button>7</button>
+            </div>
+            <div>
+                <button>8</button>
+                <button>9</button>
+                <button>.</button>
+
+            </div>
+        </div>
+
+        <div class="button">
+        
+
+
+        <button name="ok" type="button" onclick="addition()" id="ok">+</button>
+        
+        <button name="ok" type="button" onclick="subtraction()" id="ok">-</button>
+        
+        <button name="ok" type="button" onclick="multiplication()" id="ok">x</button>
+        
+        <button name="ok" type="button" onclick="Division()" id="ok">/</button>
+    </div>
+    </form>
+    <script>
+        "use strict";
+
+        function addition() {
+            let z1 = parseInt(document.getElementById("z1").value);
+            let z2 = parseInt(document.getElementById("z2").value);
+            let result = z1 + z2;
+            document.getElementById("erg").innerHTML = result;
+        }
+
+        function subtraction() {
+            let z1 = parseInt(document.getElementById("z1").value);
+            let z2 = parseInt(document.getElementById("z2").value);
+            let result = z1 - z2;
+            document.getElementById("erg").innerHTML = result;
+        }
+
+        function multiplication() {
+            let z1 = parseInt(document.getElementById("z1").value);
+            let z2 = parseInt(document.getElementById("z2").value);
+            let result = z1 * z2;
+            document.getElementById("erg").innerHTML = result;
+        }
+        function Division() {
+            let z1 = parseInt(document.getElementById("z1").value);
+            let z2 = parseInt(document.getElementById("z2").value);
+            let result = z1 / z2;
+            document.getElementById("erg").innerHTML = result;
+        }
+    </script>
+</body>
+
+</html>

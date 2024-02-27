@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schulungen</title>
+</head>
+
+<body>
+
+    <style>
+        .hcform {
+
+            margin: 1rem;
+
+            padding: 1rem;
+
+            display: grid;
+
+            grid-template-columns: auto 1fr;
+
+            gap: 1rem;
+
+        }
+
+        table th {
+            background-color: yellow;
+            width: 100px;
+            height: 30px;
+        }
+
+        table td {
+            height: 25px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 38px;
+        }
+
+        #export {
+            background-color: lightcoral;
+        }
+
+        #import {
+            background-color: lightskyblue;
+        }
+
+        .button {
+            display: grid;
+            margin: 10px;
+            gap: 10px;
+            grid-template-columns: 1fr;
+        }
+
+        #exp {
+            background-color: aqua;
+        }
+    </style>
+
+    </head>
+
+
+    <body>
+
+        <h1>Schulungen</h1>
+
+
+        <form class="hcform" id="form1">
+
+
+            <label for="number">Number:</label>
+
+
+            <input type="number" id="number" name="number" />
+
+
+            <label for="bezeichnung">Bezeichnung:</label>
+
+
+            <input type="text" id="bezeichnung" name="bezeichnung" />
+
+
+            <label for="Dauer">Dauer:</label>
+
+
+            <input type="text" id="Dauer" name="Dauer" />
+
+
+            <label for="beginn">Beginn:</label>
+
+
+            <input type="date" id="beginn" name="beginn" />
+
+            <label for="Kategorie" id="kategorie">Kategorie:</label>
+
+            <div>
+                <input type="checkbox" id="css" name="fav" value="CSS">
+                <label for="css">CSS</label>
+                <input type="checkbox" id="html" name="fav" value="HTML">
+                <label for="html">HTML</label>
+                <input type="checkbox" id="js" name="fav" value="JAVASCRIPT">
+                <label for="js">JAVASCRIPT</label>
+            </div>
+
+
+
+            <label for="inhalt">Inhalt:</label>
+
+            <textarea name="inhalt" id="inhalt" cols="20" rows="5"></textarea>
+
+            <label for="Gefördert" id="Gefördert">Gefördert:</label>
+
+            <div>
+                <input type="radio" id="ja" name="fav" value="JA">
+                <label for="ja">JA</label>
+                <input type="radio" id="nein" name="fav" value="NEIN">
+                <label for="nein">NEIN</label><br>
+            </div>
+
+
+
+
+            <div></div>
+            <button name="ok" id="ok">Speichen</button>
+            <div></div>
+            <input type="search" id="sw" placeholder="Search ..." />
+
+        </form>
+
+
+        <div id="tab"></div>
+
+
+
+
+        <script>
+
+            "use strict";
+
+
+            // تابع برای ساخت جدول// funktion für Table Bauen
+            function makeTable(data, Del, Edit, kopf = []) {
+                let tab = "<table border='2'>";
+                // ساخت سربرگ// Kopf Bauen
+                if (kopf.length != 0) {
+                    tab += "<tr>";
+                    for (let i = 0; i < kopf.length; i++) {
+                        tab += "<th>" + kopf[i] + "</th>";
+                    }
+                    tab += "</tr>";
+                }
+                // ساخت سطرهای جدول//Row Bauen
+                for (let z = 0; z < data.length; z++) {
+                    tab += "<tr>";
+
+                    for (let sp = 0; sp < data[z].length; sp++) {
+                        tab += "<td>" + data[z][sp] + "</td>";
+                    }
+
+                    if (Del) {
+                        tab += "<td onclick='del(" + z + ")' class='del'>🗑️</td>";
+                    }
+
+                    if (Edit) {
+                        tab += "<td onclick='edit(" + z + ")' class='edit'>&#9998;</td>";
+                    }
+
+                    tab += "</tr>";
+                }
+
+                tab += "</table>";
+                return tab;
+            }
+            // تابع برای حذف سطر //funktion für löschet Row
+            function del(z) {
+                if (confirm("Bist du sicher?")) {
+                    Schulungen.splice(z, 1);
+                    localStorage.setItem("Schulungen", JSON.stringify(Schulungen));//speichert ein Array namens „shopping“ als JSON-String im lokalen Speicher (LocalStorage)
+                    document.getElementById("tab").innerHTML = makeTable(Schulungen, true, true, kopf);
+                }
+            }
+            // تابع برای ویرایش سطر//funktion für edit Row
+            function edit(z) {
+                document.getElementById("number").value = Schulungen[z][0];
+                document.getElementById("bezeichnung").value = Schulungen[z][1];
+                document.getElementById("Dauer").value = Schulungen[z][2];
+                document.getElementById("beginn").value = Schulungen[z][3];
+                document.getElementById("inhalt").value = Schulungen[z][5];
+
+
+                document.getElementById("ok").innerText = "edit";
+
+                editieren = z;
+            }
+
+            //such in der Table
+
+            document.getElementById("sw").addEventListener("keyup", function () {
+
+                let zTr = document.querySelectorAll("#tab tr");
+
+                let sWort = document.getElementById("sw").value;
+
+                sWort = sWort.toLowerCase();
+
+                for (let z = 1; z < zTr.length; z++) {
+
+                    let tx = zTr[z].innerText;
+
+                    tx = tx.toLowerCase();
+
+                    if (tx.indexOf(sWort) == -1) {
+
+                        zTr[z].style.display = "none";
+
+                    } else {
+
+                        zTr[z].style.display = "table-row";
+
+                    }
+
+                    
+
+                }
+
+
+
+            });
+
+
+
+
+
+            // Hauptprogramm //
+
+            let Schulungen = [];
+            let isSchulungen = localStorage.getItem("Schulungen");
+            let editieren = -1;
+
+            if (isSchulungen != null) {
+                Schulungen = JSON.parse(isSchulungen);
+            }
+            //code save 
+            document.getElementById("ok").addEventListener("click", function () {
+
+                let number = document.getElementById("number").value;
+                let bezeichnung = document.getElementById("bezeichnung").value;
+                let Dauer = document.getElementById("Dauer").value;
+                let beginn = document.getElementById("beginn").value;
+                let inhalt = document.getElementById("inhalt").value;
+
+
+
+                let Kategorie = [];//code für Checkbox und Radio
+                if (document.getElementById("css").checked) {
+                    Kategorie = Kategorie + "CSS ";
+                }
+                if (document.getElementById("html").checked) {
+                    Kategorie = Kategorie + "HTML ";
+                }
+                if (document.getElementById("js").checked) {
+                    Kategorie = Kategorie + "JS ";
+                }
+
+
+                let Gefördert = [];//code für Checkbox und Radio
+                if (document.getElementById("ja").checked) {
+                    Gefördert = Gefördert + "JA";
+                }
+                if (document.getElementById("nein").checked) {
+                    Gefördert = Gefördert + "NEIN";
+                }
+
+
+
+                //code for edit
+                if (editieren == -1) {
+                    Schulungen.push([number, bezeichnung, Dauer, beginn, Kategorie, inhalt, Gefördert]);
+                } else {
+                    Schulungen[editieren] = [number, bezeichnung, Dauer, beginn, Kategorie, inhalt, Gefördert];
+                    document.getElementById("ok").innerText = "ok";
+                    editieren = -1;
+                }
+
+                localStorage.setItem("Schulungen", JSON.stringify(Schulungen));
+                document.getElementById("tab").innerHTML = makeTable(Schulungen, true, true, kopf);
+            });
+
+            let kopf = ["Number", "Bezeichnung", "Dauer", "Beginn", "Kategorie", "Inhalt", "Gefördert", "Del", "Edit"]
+            document.getElementById("tab").innerHTML = makeTable(Schulungen, true, true, kopf);
+
+
+
+
+
+        </script>
+
+
+
+    </body>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .hcform {
+        margin: 1rem;
+        padding: 1rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1rem;
+        background-color: yellow;
+        border-radius: 20px;
+
+    }
+
+    .hcform input {
+        background-color: aquamarine;
+        border-radius: 20px;
+        padding: 5px;
+    }
+
+    button{
+        background-color: blueviolet;
+        border-radius: 10px;
+        color: white;
+    }
+</style>
+
+<body>
+
+    <h1>
+        formular
+    </h1>
+    <form class="hcform">
+        <label for="na">Name</label>
+        <input type="text" id="na" name="na">
+        <label for="dat">Datum</label>
+        <input type="date" id="dat" name="dat">
+        <label for="zt">Zeit</label>
+        <input type="time" id="zt" name="zt">
+        <div></div>
+        <button type="button" name="speichen" onclick="holeDaten()" id="sp">submit</button>
+    </form>
+    <p id="sport"></p>
+
+    <script>
+        "use strict";
+        let anr = "";
+        function holeDaten() {
+            let na = "";
+            let dat = "";
+            let zt = "0";
+            let ausg = "";
+            na = document.getElementById("na").value;
+            dat = document.getElementById("dat").value;
+            zt = document.getElementById("zt").value;
+            ausg = "Name =" + " " + na;
+            ausg = ausg + "<br>" + "Datum =" + " " + dat;
+            ausg = ausg + "<br>" + "Zeit =" + " " + zt;
+
+            document.getElementById("sport").innerHTML = ausg;
+        }
+    </script>
+
+
+
+
+</body>
+
+</html>

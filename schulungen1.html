@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+
+    <style>
+
+      .form-container {
+
+        width: 100%;
+
+      }
+
+
+      .form {
+
+        display: grid;
+
+        grid-template-columns: 25% 50%;
+
+        padding: 50px;
+
+      }
+
+
+      form > label,
+
+      input {
+
+        margin-bottom: 3px;
+
+      }
+
+
+      .form > button {
+
+        grid-column: 1/3;
+
+        width: 25%;
+
+        justify-self: center;
+
+        margin-top: 10px;
+
+      }
+
+
+      #css,
+
+      #html,
+
+      #JS {
+
+        grid-column: 2/3;
+
+        display: inline-block;
+
+      }
+
+
+      .center {
+
+        justify-self: center;
+
+      }
+
+    </style>
+
+  </head>
+
+  <body>
+
+    <h1>Schulungen</h1>
+
+
+    <h2>Suche</h2>
+
+    <input type="search" id="sw" />
+
+
+    <form class="form" id="f1">
+
+      <label for="nr">Nr.:</label>
+
+      <input type="number" id="nr" />
+
+
+      <label for="bez">Bezeichnung:</label>
+
+      <input type="text" id="bez" />
+
+
+      <label for="start">Dauer:</label>
+
+      <input type="text" id="dauer" />
+
+
+      <label for="start">Beginn:</label>
+
+      <input type="date" id="start" />
+
+
+      <label for="kat">Kategorie:</label>
+
+      <div class="center">
+
+        <input type="checkbox" name="css" id="css" />
+
+        <label for="css">CSS</label>
+
+        <input type="checkbox" name="html" id="html" />
+
+        <label for="html">HTML</label>
+
+        <input type="checkbox" name="js" id="js" />
+
+        <label for="js">JS</label>
+
+      </div>
+
+
+      <label for="inh">Inhalte</label>
+
+      <input type="text" id="inh" />
+
+
+      <label for="">Gefördert:</label>
+
+      <div class="center">
+
+        <input type="radio" name="gef" id="ja" checked />
+
+        <label for="ja">ja</label>
+
+        <input type="radio" name="gef" id="nein" />
+
+        <label for="nein">nein</label>
+
+      </div>
+
+
+      <button name="submit" id="submit">Speichern</button>
+
+    </form>
+
+    <div id="tab"></div>
+
+    <script>
+
+      "use strict";
+
+      function makeTab(daten, anzDel, anzEdit, kopf = []) {
+
+        console.log(kopf);
+
+        //Tabelle anzeigen
+
+        let tab = "<table border='1'>";
+
+        //Kopf bauen
+
+        if (kopf.length != 0) {
+
+          tab += "<tr>";
+
+          for (let k = 0; k < kopf.length; k++) {
+
+            tab += "<th>" + kopf[k] + "</th>";
+
+          }
+
+          tab += "</tr>";
+
+        }
+
+
+        tab += "</tr>";
+
+        for (let z = 0; z < daten.length; z++) {
+
+          //Tabellenzeize Anfang
+
+          tab += "<tr>";
+
+          for (let sp = 0; sp < daten[0].length; sp++) {
+
+            tab += "<td>" + daten[z][sp] + "</td>";
+
+          }
+
+          //del
+
+          if (anzDel) {
+
+            tab +=
+
+              "<td onclick='del(" +
+
+              z +
+
+              ")' class='del' style='cursor:pointer'>&#128465;</td>";
+
+          }
+
+          if (anzEdit) {
+
+            tab +=
+
+              "<td onclick='edit(" +
+
+              z +
+
+              ")' class='edit'  style='cursor:pointer'>&#9998; </td>";
+
+          }
+
+          tab += "</tr>";
+
+          //Tabellenzeize Ende
+
+        }
+
+        tab += "</table>";
+
+        return tab;
+
+      }
+
+
+      function del(i) {
+
+        if (confirm("Bist du sicher?")) {
+
+          schulungen.splice(i, 1);
+
+          localStorage.setItem("schulungen", JSON.stringify(schulungen));
+
+          document.getElementById("tab").innerHTML = makeTab(
+
+            schulungen,
+
+            true,
+
+            true,
+
+            kopf
+
+          );
+
+        }
+
+      }
+
+      function edit(i) {
+
+        document.getElementById("nr").value = schulungen[i][0];
+
+        document.getElementById("bez").value = schulungen[i][1];
+
+        document.getElementById("dauer").value = schulungen[i][2];
+
+        document.getElementById("start").value = schulungen[i][3];
+
+        document.getElementById("css").checked = schulungen[i][4];
+
+        document.getElementById("html").checked = schulungen[i][5];
+
+        document.getElementById("js").checked = schulungen[i][6];
+
+        document.getElementById("inh").value = schulungen[i][7];
+
+        if (schulungen[i][8]) {
+
+          document.getElementById("ja").checked = true;
+
+        } else {
+
+          document.getElementById("nein").checked = true;
+
+        }
+
+        document.getElementById("submit").innerText = "edit";
+
+        editieren = i;
+
+      }
+
+      //Hauptprogramm
+
+      let editieren = -1;
+
+      let schulungen = [];
+
+      let lsSchulungen = localStorage.getItem("schulungen");
+
+      let kopf = [
+
+        "Nr",
+
+        "Bez",
+
+        "Dauer",
+
+        "Beginn",
+
+        "CSS",
+
+        "HTML",
+
+        "JS",
+
+        "Inh",
+
+        "Gefö.",
+
+      ];
+
+      if (lsSchulungen != null) {
+
+        schulungen = JSON.parse(lsSchulungen);
+
+      }
+
+      // Save
+
+      document
+
+        .getElementById("f1")
+
+        .addEventListener("submit", function (event) {
+
+          let arr = [];
+
+          event.preventDefault();
+
+          arr.push(document.getElementById("nr").value);
+
+          arr.push(document.getElementById("bez").value);
+
+          arr.push(document.getElementById("dauer").value);
+
+          arr.push(document.getElementById("start").value);
+
+          arr.push(document.getElementById("css").checked);
+
+          arr.push(document.getElementById("html").checked);
+
+          arr.push(document.getElementById("js").checked);
+
+          arr.push(document.getElementById("inh").value);
+
+          arr.push(document.getElementById("ja").checked);
+
+          if (editieren == -1) {
+
+            schulungen.push(arr);
+
+          } else {
+
+            schulungen[editieren] = arr;
+
+            editieren = -1;
+
+            document.getElementById("submit").innerText = "speichern";
+
+          }
+
+          localStorage.setItem("schulungen", JSON.stringify(schulungen));
+
+          console.log(schulungen);
+
+          document.getElementById("tab").innerHTML = makeTab(
+
+            schulungen,
+
+            true,
+
+            true,
+
+            kopf
+
+          );
+
+        });
+
+      document.getElementById("tab").innerHTML = makeTab(
+
+        schulungen,
+
+        true,
+
+        true,
+
+        kopf
+
+      );
+
+      // Suche
+
+      document.getElementById("sw").addEventListener("keyup", function () {
+
+        let zTr = document.querySelectorAll("#tab tr");
+
+        let sWort = document.getElementById("sw").value;
+
+        sWort = sWort.toLowerCase();
+
+        for (let z = 1; z < zTr.length; z++) {
+
+          let tx = zTr[z].innerText;
+
+          tx = tx.toLowerCase();
+
+          if (tx.indexOf(sWort) == -1) {
+
+            zTr[z].style.display = "none";
+
+          } else {
+
+            zTr[z].style.display = "table-row";
+
+          }
+
+        }
+
+      });
+
+    </script>
+
+  </body>
+
+</html>

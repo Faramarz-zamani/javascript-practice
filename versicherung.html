@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    .container {
+        display: block;
+        line-height: 50px;
+        text-align: center;
+        background-color: aqua;
+        margin: 20px 10px;
+        border-radius: 20px;
+        font-size: 20px;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <div>
+            <form action="" method="get">
+                <label for="bt">Versicherung:</label>
+                <input type="number" id="bt">
+        </div>
+        
+        <div>
+
+            <label for="ra">Raucher</label>
+            <input type="checkbox" n class="al" id="ra">
+            <label for="sp">Sportler</label>
+            <input type="checkbox" class="al" id="sp">
+
+        </div>
+
+        <button type="button" onclick="Versichrung()">OK</button>
+        </form>
+        <div id="info" style="color:red; font-size: 25px;"></div>
+
+    </div>
+    <script>
+        "use strict"
+        function Versichrung() {
+            let sum = 0;
+            let base = document.getElementById("bt").value;
+            let raBonus = document.getElementById("ra").checked;
+            let spBonus = document.getElementById("sp").checked;
+            if (raBonus && spBonus) {
+                sum = base / 100 * 30;
+
+            }
+
+            else if (spBonus) {
+                sum = base / 100 * 50;
+            }
+
+            else if (raBonus) {
+                sum = base / 100 * 0;
+            }
+
+            else {
+                sum = base / 100 * 60;
+            }
+
+            document.getElementById("info").innerText = sum + "% Rabatt";
+        }
+    </script>
+
+</body>
+
+</html>

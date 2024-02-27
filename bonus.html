@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonus HTML</title>
+</head>
+
+<body>
+    <form action="" method="get">
+        <label for="bt">Betriebszugehörigkeit in Jahren:</label>
+        <input type="number" id="bt">
+        <div>
+            <span>Alter:</span>
+            <label for="a18">>18</label>
+            <input type="radio" name="alter" class="al" value="100" id="a18">
+            <label for="a30">>30</label>
+            <input type="radio" name="alter" class="al" value="200" id="a30">
+            <label for="a50">>50</label>
+            <input type="radio" name="alter" class="al" value="300" id="a50">
+        </div>
+        <div>
+            <span>Verheiratet:</span>
+            <label for="ja">Ja</label>
+            <input type="radio" name="heirat" class="hei" value="j" id="ja">
+            <label for="nein">Nein</label>
+            <input type="radio" name="heirat" class="hei" value="n" id="nein" checked>
+        </div>
+        <div>
+            <label for="knd">Kinder:</label>
+            <input type="number" id="knd">
+        </div>
+        <button type="button" onclick="Rechnen()">OK</button>
+    </form>
+    <div id="info"></div>
+    <script>
+        "use strict";
+        function Rechnen() {
+            let sum = 0;
+            let wbt = document.getElementById("bt").value * 50;
+            let walter = 1 * document.querySelector(".al:checked").value;
+            let wVerh = 0;
+            let wKind = document.getElementById("knd").value * 150;
+            if (document.getElementById("ja").checked) {
+                wVerh = 200;
+            }
+            sum = wbt + walter + wVerh + wKind;
+            document.getElementById("info").innerText = `bonus: ${sum}`;
+        }
+    </script>
+</body>
+
+</html>

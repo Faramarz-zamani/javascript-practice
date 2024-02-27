@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .hcform {
+
+        margin: 1rem;
+
+        padding: 1rem;
+
+        display: grid;
+
+        grid-template-columns: auto 1fr;
+
+        gap: 1rem;
+
+    }
+</style>
+
+<body>
+
+
+
+    <form class="hcform">
+
+        <label for="anr">Anrede</label>
+
+        <input type="text" id="anr" name="anr" />
+
+        <label for="na">Name</label>
+
+        <input type="text" id="na" name="na" />
+
+        <label for="vo">Vorname</label>
+
+        <input type="text" id="vo" name="vo" />
+
+        <label for="plz">PLZ</label>
+
+        <input type="text" id="plz" name="plz" />
+
+        <label for="ort">Ort</label>
+
+        <input type="text" id="ort" name="ort" />
+
+        <label for="str">Strasse</label>
+
+        <input type="text" id="str" name="str" />
+
+        <label for="hnr">Hausnr.</label>
+
+        <input type="text" id="hnr" name="hnr" />
+
+        <div></div>
+
+        <button type="button" name="ok" onclick="holeDaten()" id="ok"> ok</button>
+
+    </form>
+
+    <div id="adr"></div>
+
+
+    <script>
+        "use strict";
+        function holeDaten() {
+            anr = document.getElementById("anr").value;
+            na = document.getElementById("na").value;
+            vo = document.getElementById("vo").value;
+            ausg = anr + "<br>" + vo + " " + na;
+            ausg = ausg + "<br>" +str+"" + hnr;
+            ausg = ausg + "<br>"+plz+""+ort;
+            document.getElementById("adr").innerHTML = ausg;
+
+
+        }
+
+        let anr = "";
+        let na = "";
+        let vo = "";
+
+
+
+    </script>
+</body>
+
+</html>

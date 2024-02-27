@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+
+</head>
+<style>
+    .hcTable {
+        border: 1px solid;
+    }
+
+    tr th {
+        border: 1px solid;
+    }
+
+    tr td {
+        border: 1px solid;
+    }
+</style>
+
+<body>
+
+    <input type="search" id="sw" />
+    <br>
+    <br>
+
+
+    <table class="hcTable">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Name</th>
+
+                <th>Vorname</th>
+
+                <th>Ort</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+
+                <td>Otto</td>
+
+                <td>Maier</td>
+
+                <td>Bonn</td>
+
+                <td>0777</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Otto</td>
+
+                <td>Nitzsche</td>
+
+                <td>Bern</td>
+
+                <td>0886</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Otto</td>
+
+                <td>Klose</td>
+
+                <td>Bern</td>
+
+                <td>8880</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Ines</td>
+
+                <td>Müller</td>
+
+                <td>Berlin</td>
+
+                <td>9899</td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <script>
+
+        "use strict";
+
+        document.getElementById("sw").addEventListener("keyup", function () {
+
+            let zTr = document.querySelectorAll("table.hcTable tr");
+
+            let sWort = document.getElementById("sw").value;
+
+            sWort = sWort.toLowerCase();
+
+            for (let z = 1; z < zTr.length; z++) {
+
+                let tx = zTr[z].innerText;
+
+                tx = tx.toLowerCase();
+
+                if (tx.indexOf(sWort) == -1) {
+
+                    zTr[z].style.display = "none";
+
+                } else {
+
+                    zTr[z].style.display = "table-row";
+
+                }
+
+                console.log(tx);
+
+            }
+
+
+
+        });
+
+    </script>
+
+</body>
+
+</html>

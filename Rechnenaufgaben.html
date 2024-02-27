@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <label for="r">45+42 =</label>
+    <input type="number" id="num1">
+
+
+    <br><br>
+    <button onclick="Rechnen()">ok</button>
+    <br><br>
+    <div id="info" style="width: 100px;">Richtig :</div>
+    <div id="info1" style="width: 100px;">Falsch :</div>
+    <div id="info2" style="width: 100px;">Anzahl :</div>
+    <script>
+        function Rechnen() {
+
+            let num1 = document.getElementById("num1").value;
+
+            let sum = 45 + 42;
+
+
+            if (num1 == sum) {
+                document.getElementById("info").innerText = "Richtig: " + sum;
+                document.getElementById("info").style.backgroundColor = "yellow";
+                
+            } else if (num1 != sum) {
+                document.getElementById("info1").innerText = "Falsch: " + num1;
+                document.getElementById("info1").style.backgroundColor = "red";
+            }
+
+            /* document.getElementById("info2").innerText = "Anzahl: " +  ; */
+        }
+
+    </script>
+
+
+</body>
+
+</html>

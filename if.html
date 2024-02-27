@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <label for="al">Alter :</label>
+    <input type="number" id="al">
+    <button type="button" onclick="ok()">ok</button>
+
+
+    <script>
+
+        function ok() {
+            let al = document.getElementById("al").value;
+            if (al < 12) {
+
+                alert("Kind");
+
+            } else if (al >= 12 && al < 18) {
+
+                alert("jugendl");
+
+            } else if (al >= 18 && al < 65) {
+
+                alert("Arbeiter");
+
+            } else if (al >= 65 && al < 120) {
+
+                alert("Rente");
+
+            } }
+    </script>
+</body>
+
+</html>

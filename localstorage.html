@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+
+  </head>
+
+  <body>
+
+    <h1>Local Storage</h1>
+
+    <input type="text" id="na" />
+
+    <button id="ok">ok</button>
+
+    <button id="lesen">Daten lese</button>
+
+    <script>
+
+      "use strict";
+
+      //alert(localStorage.getItem("namel"));
+
+      let namen = []; //
+
+      document.getElementById("ok").addEventListener("click", function () {
+
+        let jnamen = "";
+
+        namen.push(document.getElementById("na").value);
+
+        jnamen = JSON.stringify(namen);
+
+        console.log(namen); //Array
+
+        console.log(jnamen); // Json
+
+        localStorage.setItem("namel", jnamen);
+
+      });
+
+      document.getElementById("lesen").addEventListener("click", function () {
+
+        let ls = localStorage.getItem("namel");
+
+        console.log(ls);
+
+        namen = JSON.parse(ls);
+
+        console.log(namen);
+
+      });
+
+      console.log(namen);
+
+      //Array
+
+      //   let namen = ["otto", "Paul", "ines"];
+
+      //   console.log(namen);
+
+      //   //alert(namen.length);
+
+      //   namen[1] = "Udo";
+
+      //   namen.push("Frank");
+
+      //   alert(namen[1]);
+
+    </script>
+
+  </body>
+
+</html>
